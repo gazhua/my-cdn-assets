@@ -1,0 +1,157 @@
+.ectopic-r {
+    /*margin-left: 400px;
+    height: 180px;*/
+}
+.ec-item {
+    padding: 5px 0;
+    text-align: center;
+}
+.ectopic-bot {
+    padding-bottom: 5px;
+}
+.weaken {
+    font-size: 14px;
+    color: #878787;
+}
+.weaken.ectopic-we {
+    padding-left: 40px;
+}
+.ecitem-desc {
+    line-height: 18px;
+    height: 52px;
+    overflow: hidden;
+}
+.ectopic-weaken {
+    font-size: 15px!important;
+    padding: 0 20px;
+    color: #259a63;
+}
+.book-dt .ztlz {
+    margin-right: 10px;
+    padding: 0 5px;
+    font-size: 14px;
+    background-color: #5b9cd8;
+    font-weight: normal;
+    border-radius: 3px;
+    color: #fff;
+}
+.book-dt .ztwj {
+    margin-right: 10px;
+    padding: 0 5px;
+    font-size: 14px;
+    background-color: #ef450a;
+    font-weight: normal;
+    border-radius: 3px;
+    color: #fff;
+}
+._le1G {
+    box-sizing: border-box;
+}
+li.ting-voice-wrapper._le1G {
+    position: relative;
+    background: rgba(37, 154, 99, 0.09);
+    padding: 20px;
+    margin: 0 60px 10px 60px;
+    cursor: pointer;
+}
+.voice-img._le1G {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    width: 80px;
+    height: 80px;
+    margin-right: 10px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+img.img._le1G {
+    width: 100%;
+    height: 100%;
+}  
+.black-tape._le1G {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(../image/black-tape_3120b61.png);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    -webkit-transform: scale(1.2);
+    -ms-transform: scale(1.2);
+    transform: scale(1.2);
+    border: 2px solid rgba(0,0,0,.1);
+}
+.play-btn._le1G {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 20px;
+    -webkit-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    width: 20px;
+    background-size: 100% 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    float: left;
+    cursor: pointer;
+    background-image: url(../image/play.png);
+    cursor: pointer;
+}
+.voice-info._le1G {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 16px;
+    height: 76px;
+    width: calc(100% - 80px - 20px);
+}
+a.voice-info__title._le1G {
+    display: inline-block;
+    width: 80%;
+    -o-text-overflow: ellipsis;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: bolder;
+}
+p.voice-info__subTitle._le1G {
+    margin-bottom: 15px;
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.42;
+    color: #72727b;
+    -o-text-overflow: ellipsis;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.voice-info__info._le1G {
+    position: absolute;
+    width: 100%;
+    height: 17px;
+    bottom: 0;
+    font-size: 12px;
+    color: #a3a3ac;
+}
+span.inl-b.voice-info__name._le1G {
+    margin-right: 23px;
+}
+.ting-voice-wrapper .voice-info__info>span._le1G {
+    height: 100%;
+    line-height: 1.9;
+}
+span.inl-b.voice-info__totalTime._le1G {
+    margin-right: 23px;
+}
+span.voice-release._le1G {
+    float: right;
+    width: 65px;
+    font-size: 14px;
+    text-align: right;
+    color: #a3a3ac;
+    position: relative;
+    line-height: 1.5!important;
+}

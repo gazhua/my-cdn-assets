@@ -1,0 +1,266 @@
+div, form, img, ul, li, dl, dt, dd, h1 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    list-style-type: none;
+}
+
+a:link, a:visited {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.jp-audio {
+    width: 100%;
+    height: 132px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    font-size: 14px;
+    font-family: "Times New Roman", Times, serif;
+    position: relative;
+}
+
+.jp-interface, .jp-controls a, .playbar, .jp-seek-bar, .jp-play-bar, .jp-toggles a {
+    background-image: url(img/player_m.png);
+    overflow: hidden;
+}
+
+.jp-interface, .jp-no-solution {
+    background-repeat: repeat-x;
+    /*background-position: 0 -8px;*/
+    width: 100%;
+    height: 132px;
+    overflow: hidden;
+    display: block;
+}
+
+.jp-controls {
+    width: 100%;
+    float: left;
+    padding: 28px 0 0 0;
+}
+
+    .jp-controls li {
+       /* float: left;*/
+        display: block;
+    }
+
+    .jp-controls a {
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+        text-indent: -9999px;
+        width: 36px;
+        height: 36px;
+        float: left;
+        margin: 30px 0 0 5px;
+        list-style-type: none;
+        cursor: pointer;
+        display: inline;
+    }
+
+        .jp-controls a.jp-play {
+            
+            background: url(img/jplayer.pink.flag.png) -29px -35px no-repeat;
+            border-radius:50%;
+            height:42px;
+            width:42px;
+            background-color:#ff410f;
+        }
+
+        .jp-controls a.jp-pause {
+            background: url(img/jplayer.pink.flag.png) -29px -115px no-repeat;
+            display: none;
+            /*top: 40px;
+            left: 45%;
+            margin-top: 40px;*/
+            border-radius:50%;
+            height:42px;
+            width:42px;
+            background-color:#ff410f;
+        }
+
+#playup, #playnext {
+    background-position: 0 center;
+    width: 25px;
+    height: 36px;
+}
+
+#playup {
+	background: url(img/prev.png) no-repeat;
+    height: 26px;
+    width: 26px;
+    background-size: 100% 100% ;
+}
+
+#playnext {
+    background: url(img/next.png) no-repeat;
+    height: 26px;
+    width: 26px;
+    background-size: 100% 100% 
+}
+
+#players {
+	border-radius: 50%;
+    /*height: 42px;*/
+    margin: 0 auto;
+    width: 42px;
+}
+.jp-controls a.jp-mute, .jp-controls a.jp-unmute, .jp-controls a.jp-volume-max {
+    width: 10px;
+    height: 10px;
+    display: inline;
+}
+
+.jp-controls a.jp-mute {
+    background-position: -255px -128px;
+    margin: 16px 0 0 535px;
+}
+
+.jp-controls a.jp-unmute {
+    background-position: -275px -128px;
+    margin: 16px 0 0 535px;
+    display: none;
+}
+
+.jp-controls a.jp-volume-max {
+    background-position: -295px -139px;
+    margin: 16px 0 0 70px;
+}
+
+.playbar {
+    position: relative;
+    background-color: #fff;
+    background-repeat: repeat-x;
+    background-attachment: scroll;
+    background-position: 0 -363px;
+    width: 100%;
+    height: 8px;
+    float: left;
+    margin: -68px 0 0 0px;
+    display: inline;
+    text-align: left;
+}
+
+.jp-progress {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    float: left;
+    text-align: left;
+}
+
+.jp-seek-bar {
+    text-align: left;
+    background-repeat: repeat-x;
+    background-attachment: scroll;
+    background-position: 0 -422px;
+    width: 0;
+    height: 100%;
+    cursor: pointer;
+}
+
+.jp-play-bar {
+    background-repeat: repeat-x;
+    background-attachment: scroll;
+    background-position: 0 -506px;
+    /*background: url(img/player_sprites.png) -218px -121px no-repeat;*/
+    width: 0;
+    height: 100%;
+}
+
+.jp-toggles {
+    text-indent: -999px;
+    width: 30px;
+    height: 12px;
+    overflow: hidden;
+    float: left;
+    margin: -30px 0 0 618px;
+    padding: 0;
+    list-style-type: none;
+    display: inline;
+}
+
+    .jp-toggles li {
+        width: 12px;
+        height: 12px;
+        float: left;
+        display: block;
+    }
+
+    .jp-toggles a {
+        width: 12px;
+        height: 12px;
+        float: left;
+        cursor: pointer;
+        display: inline;
+    }
+
+        .jp-toggles a.jp-repeat {
+            background-position: -255px -151px;
+        }
+
+        .jp-toggles a.jp-repeat-off {
+            background-position: -290px -151px;
+            margin: 0 0 0 -12px;
+        }
+
+.jp-volume-bar {
+    text-align: left;
+    background-color: #ccc;
+    width: 60px;
+    height: 4px;
+    overflow: hidden;
+    float: left;
+    margin: -17px 0 0 660px;
+    cursor: pointer;
+    display: inline;
+}
+
+.jp-volume-bar-value {
+    background-color: #999;
+    width: 60px;
+    height: 4px;
+    display: block;
+}
+
+.jp-time-holder {
+    color: #999;
+    width: 100%;
+    height: 12px;
+    float: left;
+    margin: -85px 0 0 ;
+    display: inline;
+}
+
+.jp-current-time {
+    width: 47px;
+    position: absolute;
+    height: 12px
+}
+
+.jp-duration {
+    width:47px;
+    float: right;
+    height: 12px;
+}
+
+.jp-title {
+    color: #999;
+    width: 100%;
+    height: 20px;
+    overflow: hidden;
+    float: left;
+    margin: -35px 0 0 120px;
+    display: inline;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.jp-no-solution {
+    display: none;
+}

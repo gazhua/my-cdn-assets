@@ -1,0 +1,118 @@
+#centeri, #right, #left, #centerm {
+    float: left;
+    display: inline;
+    width: 760px;
+}
+#right, #left {
+    width: 190px;
+}
+.block {
+    border: 1px solid #E4E4E4;
+    margin-top: 8px;
+    height: 1%;
+    background-color: #fff;
+}
+.blocktitle {
+    background: url(../image/wamcc.png) no-repeat;
+}
+.blocktitle {
+    height: 40px;
+    line-height: 40px;
+    font-size: 14px;
+    background-position: 0 -129px;
+    background-repeat: repeat-x;
+}
+#left .blocktitle {
+    line-height: 35px;
+    height: 35px;
+    background-position: 0 -134px;
+    color: #259a63;
+    font-weight: bold;
+}
+.blocktitle i {
+    width: 12px;
+    height: 16px;
+    background-position: -101px -210px;
+    margin: 12px 10px 0 15px;
+}
+.wld i {
+    background-position: -124px -224px;
+    width: 16px;
+    margin: 9px 8px 0 10px;
+}
+.ultop, .ulcenter, .ulitem {
+    line-height: 25px;
+    padding: 5px;
+}
+.ultop li, .ulitem li {
+    border-bottom: 1px dotted #e4e4e4;
+    padding: 5px;
+    list-style: decimal inside;
+    position: relative;
+    font-size: 11px;
+}
+.ultop li a, .ulitem li a {
+    font-size: 14px;
+}
+#right, #centerm {
+    float: right;
+}
+.cl {
+    margin: 0;
+    padding: 0;
+    width: 0;
+    height: 0;
+    line-height: 0;
+    font-size: 0;
+    clear: both;
+}
+.bdsub {
+    padding: 1px;
+    background: #FFFFFF;
+    border: 1px solid #E4E4E4;
+}
+.board dl, #content {
+    background-position: 0 -506px;
+    background-repeat: repeat-x;
+    line-height: 30px;
+    overflow: hidden;
+    position: relative;
+    height: 255px;
+}
+#content {
+    height: auto;
+}
+table {
+    border: 1px solid #E4E4E4;
+    margin: 10px;
+    width: 98%;
+}
+.grid {
+    width: 97%;
+}
+caption {
+    font-size: 14px;
+    font-weight: bold;
+    background-color: #F2F2F2;
+    color: #259a63;
+}
+td, th {
+    border-bottom: 1px dotted #E4E4E4;
+    padding: 5px;
+    font-size: 14px;
+}
+.odd {
+    text-align: right;
+}
+.even * {
+    text-align: left;
+}
+td.foot {
+    background: #F2F2F2;
+    padding-left: 10px;
+    font-weight: bold;
+    color: #259a63;
+}
+.ulitem .active {
+    color: #F60;
+}

@@ -1,0 +1,394 @@
+
+        .pd-class dt {
+    padding: .2rem 0;
+    font-size: .36rem;
+    border-bottom: .015rem solid #c0c0c0;
+}
+        	.file{
+     float: right;
+    font-size: .2rem;
+    color: #999;
+    font-weight: 100;
+    margin-right: 1rem;
+    margin-top: .21rem;
+        	}
+        	.threadlist {
+    position: relative;
+    background: #fff;
+}
+.threadlist li {
+    position: relative;
+    border-bottom: .01rem solid #D9D8D8;
+    font-size: .28rem;
+}
+.threadlist .num {
+    position: absolute;
+    right: 5%;
+    bottom: .2rem;
+    padding: 0 0 0 .35rem;
+    font-size: .24rem;
+    color: #C0C0C0;
+    background: url(http://img.dongporen.top/2021-03-09/6046797555fb4.png) 0% 50% no-repeat;
+    background-size: .25rem .25rem;
+}
+.threadlist li a {
+    display: block;
+    padding: .15rem .2rem;
+    font-size: .3rem;
+    line-height: .5rem;
+}
+.threadlist .by {
+    font-size: .23rem;
+    color: #A5A5A5;
+    display: block;
+}
+.fatie {
+    float: right;
+    margin-right: 10%;
+    background-color: #2498d8;
+    width: .8rem;
+    height: .6rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: .1rem;
+    text-align: center;
+}
+.fatie a{
+	font-size: .28rem;
+    color: #FFF;
+}
+.nav {
+    clear: both;
+    width: 100%;
+    line-height: .5rem;
+    background: none;
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+    border-width: thin;
+    height: .8rem;
+    text-align: center;
+    font-size: .28rem;
+    padding: .2rem .6rem .05rem 0;
+}
+.y {
+    float: right;
+}
+.btn_pn {
+    width: .8rem;
+    height: .6rem;
+    overflow: hidden;
+    border: 0;
+    line-height: .6rem;
+    margin-right: .2rem;
+    margin-top: 0;
+}
+.btn_pn_blue {
+    color: #FFF;
+    background-color: #2498d8;
+}
+
+span.name {
+    display: inline-flex;
+    height: .5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 70%;
+}
+.postlist {
+    background: #fff;
+}
+.postlist h2 {
+    background: #fff;
+    margin: 0;
+    padding: .1rem .2rem 0 .2rem;
+    clear: both;
+    font-size: .38rem;
+    line-height: .5rem;
+    font-weight: bold;
+    /*text-align: center;*/
+}
+.plc {
+    border-bottom: .01rem solid #D9D8D8;
+    overflow: hidden;
+    position: relative;
+}
+.postlist .plc {
+    background: #fff;
+}
+.plc .avatar {
+    position: absolute;
+    left: .2rem;
+    top: .1rem;
+    display: inline;
+}
+.plc .avatar img {
+    border: none;
+    padding: 0;
+    border-radius: 100%;
+}
+.plc .pi {
+    margin-left: 1.5rem;
+    margin-right: .2rem;
+    padding: .13rem 0;
+    position: relative;
+}
+.plc .pi .authi {
+    position: relative;
+    border-bottom: .01rem solid #D9D8D8;
+    padding: 0.1rem;
+}
+.grey {
+    color: #A5A5A5;
+    font-size: .22rem;
+    padding: .05rem 0;
+}
+.plc .pi .authi li em{
+    float: right;
+    font-style: normal;
+}
+a.blue:link, a.blue:visited, a.blue:hover {
+    color: #0086CE;
+    text-decoration: none;
+    font-size: .24rem;
+}
+.manage {
+    margin: .1rem -.2rem 0 0;
+    position: absolute;
+    top: .8rem;
+    right: .1rem;
+    height: 1rem;
+}
+.plc .pi .message {
+    font-size: .28rem;
+    padding: .2rem 0;
+    margin-left: 0;
+}
+.cl:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+.postlist .plc {
+    background: #fff;
+}
+.fastpost .input {
+    width: 100%;
+    height: .8rem;
+    text-indent: .15rem;
+    margin-top: .05rem;
+    font-size: .24rem;
+    border: .01rem solid #D9D8D8;
+}
+.vm {
+    vertical-align: middle;
+}
+.sec_code {
+    padding: .2rem 0;
+    color: #999;
+}
+.button2 {
+    width: 1rem;
+    height: .5rem;
+    color: #FFF;
+    background-color: #259a63;
+    border: 0;
+    font-size: .24rem;
+}
+.px {
+    border: .01rem solid #ddd;
+    padding: .05rem .1rem;
+    line-height: .5rem;
+    font-size: .24rem;
+}
+.sec_code .px {
+    color: #999;
+}
+.seccodeimg {
+    height: .6rem;
+    margin-left: .1rem;
+}
+.tip {
+    width: 100%;
+    height: 80%;
+    margin: 0 auto;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    text-align: center;
+}
+.tip dt {
+    padding: 1rem 1rem;
+    height: 55%;
+    font-size: .35rem;
+    font-weight: 400;
+}
+.tip dd {
+    background: #FFF;
+    border-top: .01rem solid #D7D7D7;
+    height: 20%;
+    margin-left: -1%;
+}
+.tip dd a {
+    font: .24rem/3 "Microsoft YaHei","Helvetica Neue",Helvetica,Arial,sans-serif;
+    width: 1.5rem;
+    height: .7rem;
+    font-size: .24rem;
+    padding: .2rem.5rem;
+}
+
+li b i {
+    color: #f60;
+    border: 1px solid #f60;
+    padding: 0.02rem .05rem;
+    margin-left: .1rem;
+}
+i.tx{
+	color: #2498d8;
+    border: 1px solid #2498d8;
+    padding: 0.02rem .05rem;
+}
+i.browser{
+	float: right;
+    font-style: normal;
+    color: #A5A5A5;
+    font-size: .22rem;
+}
+li b i.bz{
+	color: #a9039f;
+    border: 1px solid #a9039f;
+}
+.pstatus {
+    display: block;
+    font-size: .24rem;
+    text-align: center;
+    font-style: normal;
+    line-height: .61rem;
+    color: #999;
+}
+/*info edix*/
+
+        	.file{
+     float: right;
+    font-size: .2rem;
+    color: #999;
+    font-weight: 100;
+    margin-right: 1rem;
+    margin-top: .21rem;
+        	}
+        	input.ptm-input {
+    width: 94%;
+    background: none;
+    padding: .2rem;
+    margin: .2rem 0;
+    font-size: .28rem;
+    border: .02rem solid #d2d8d8;
+}
+textarea#needmessage {
+    border: 0;
+    width: 100%;
+    background: none;
+    padding: .1rem .1rem;
+    font-size: .28rem;
+}
+.verify{
+	width: 1.5rem;
+    background: white;
+    padding: .2rem;
+    margin: .2rem 0;
+    color: #999;
+    font-size: .28rem;
+    line-height: .3rem;
+    border: .02rem solid #d2d8d8;
+}
+img.seccodeimg {
+    width: 1.8rem;
+    margin-left: .5rem;
+}
+select#typeid {
+    background: none;
+    width: 100%;
+    border: 0;
+    font-size: .28rem;
+    color: graytext;
+    height: .8rem;
+    background: none;
+    padding: .2rem;
+    margin: .2rem 0;
+    font-size: .28rem;
+    border: .02rem solid #d2d8d8;
+}
+div#SmohanFaceBox {
+    width: 100%;
+    height: 50%;
+    position: absolute;
+    top: 65%;
+    /* left: -40px; */
+    z-index: 9999;
+}
+.message .quote {
+    padding: .2rem .2rem .15rem .21rem;
+    margin: .1rem 0;
+    border: .02rem dashed #D7D7D7;
+    font-size: .24rem;
+    background: #f6f6f6;
+    border-radius: .1rem;
+}
+#SmohanFaceBox .Corner {
+    display: block;
+    width: .6rem;
+    height: .3rem;
+    background: url(http://img.dongporen.top/2021-03-09/6046786b5e2f7.png) -.1rem -.9rem no-repeat;
+    position: absolute;
+    /* left: 50%; */
+    top: 0;
+    z-index: 100;
+}
+#SmohanFaceBox .Content {
+    display: block;
+    width: 90%;
+    height: 100%;
+    padding: .3rem.1rem;
+    background: #ffffff;
+    border: .02rem solid #cfcfcf;
+    z-index: 99;
+    margin: .2rem 0px 0px 0px;
+    box-shadow: 0 0.02rem 0.2rem rgba(204,204,204,1);
+    border-radius: .1rem;
+}
+#SmohanFaceBox .Content h3 {
+       margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 20%;
+    line-height: 20%;
+    display: block;
+    font-size: .28rem;
+    text-align: left;
+}
+#SmohanFaceBox .Content h3 span {
+    background: rgba(37,154,99,0.85);
+    color: #fff;
+    line-height: 100%;
+    padding: .1rem .1rem;
+}
+#SmohanFaceBox .Content h3 .close {
+    display: inline-block;
+    width: .4rem;
+    height: .4rem;
+    float: right;
+    cursor: pointer;
+}
+#SmohanFaceBox .Content ul {
+    margin: .1rem 0 0 0;
+    padding: 0;
+    list-style-type: none;
+}
+#SmohanFaceBox .Content ul li {
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    padding: .04rem;
+    border: .02rem solid #f8f8f8;
+    float: left;
+}

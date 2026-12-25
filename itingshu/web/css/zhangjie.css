@@ -1,0 +1,64 @@
+.block {
+    width: 140px;
+    height: 140px;
+    position: absolute;
+    background: black;
+    opacity: 0.5;
+    display: none;
+}
+.imgOverlay {
+    position: absolute;
+    bottom: 0;
+    /*left: 1px;*/
+    width: 100%;
+    padding-left: 10px;
+    background-image: -webkit-gradient(linear, right top, left top, from(rgba(0,0,0,0.00)), to(#000000));
+    background-image: linear-gradient(-90deg, rgba(0,0,0,0.00) 0%, #000000 100%);
+    border-bottom-left-radius: 8px;
+}
+.imgOverlay .playCountIcon {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    margin-bottom: 5px;
+} 
+.sprite-plays {
+    width: 20px;
+    height: 20px;
+    background-position: -133px -255px;
+}
+.sprite {
+    background-image: url(../image/ions.png);
+    display: inline-block;
+}
+.imgOverlay .playCountText {
+    display: inline-block;
+    line-height: 28px;
+    color: white;
+    font-size: 12px;
+}
+.playIcon {
+    display: none;
+    position: absolute;
+    margin-top: -98px;
+    margin-left: 49px;
+}
+.sprite2-play {
+    width: 42px;
+    height: 42px;
+    background-position: -386px 0;
+}
+.sprite2 {
+    background-image: url(../image/sprite2.png);
+    display: inline-block;
+}
+.thumb {
+    position: relative;
+    display: block;
+    height: 140px;
+    width: 140px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 4px 4px 12px #787878;
+}

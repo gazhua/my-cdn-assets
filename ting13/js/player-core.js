@@ -4,8 +4,9 @@
 
   var SS_KEY      = 'gp_state';
   var SET_KEY     = 'player_settings';
-  var API         = '/api/key/readplayss';
+  var API         = '/api/key/readplay/simple';
   var HIDE_KEY    = 'gp_mini_closed';
+  var STATUS_API  = '/api/key/readplay/status';
   
   var audio = new Audio();
   audio.preload = 'auto';
@@ -756,19 +757,16 @@
     preloadData = null;
     st.nextPreloaded = false;
   }
-  function requestChapter(chapterId, sign, cb) {
-      var MAX_RETRY = 3;
-      var retryCount = 0;
-    
-      function doRequest() {
+
+    function requestChapter(chapterId, sign, cb) {
         var data = {
-          novelid: st.novelId,
-          chapterid: chapterId,
-          salt: sign,
-          audioNode: st.node
+            novelid: st.novelId,
+            chapterid: chapterId,
+            salt: sign,
+            audioNode: st.node
         };
         var payload = 'encodedData=' + encodeURIComponent(
-          btoa(unescape(encodeURIComponent(JSON.stringify(data))))
+            btoa(unescape(encodeURIComponent(JSON.stringify(data))))
         );
     
         var xhr = new XMLHttpRequest();
@@ -776,35 +774,111 @@
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     
         xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) return;
+            if (xhr.readyState !== 4) return;
     
-          if (xhr.status !== 200) {
-            return cb({ error: '请求失败: ' + xhr.status });
-          }
-    
-          var ct = (xhr.getResponseHeader('Content-Type') || '').toLowerCase();
-    
-          if (ct.indexOf('application/json') === -1) {
-            if (retryCount < MAX_RETRY) {
-              retryCount++;
-              setTimeout(doRequest, 300 * retryCount);
-              return;
+            if (xhr.status !== 200) {
+                return cb({ error: '请求失败: ' + xhr.status });
             }
-            return cb({ error: '请求被限制，请稍后重试' });
-          }
     
-          try {
-            cb(null, JSON.parse(xhr.responseText));
-          } catch (e) {
-            cb({ error: '数据解析失败' });
-          }
+            var ct = (xhr.getResponseHeader('Content-Type') || '').toLowerCase();
+            if (ct.indexOf('application/json') === -1) {
+                return cb({ error: '请求被限制，请稍后重试' });
+            }
+    
+            var res;
+            try {
+                res = JSON.parse(xhr.responseText);
+            } catch (e) {
+                return cb({ error: '数据解析失败' });
+            }
+    
+            // 兼容旧同步返回：如果直接带了 status=200 且 audioUrl，直接用
+            if (res.status === 200 && res.audioUrl) {
+                return cb(null, res);
+            }
+    
+            // 如果返回 406 或登录提示，直接交给上层处理
+            if (res.status === 406 || res.status === 0) {
+                return cb(null, res);
+            }
+    
+            // 异步任务：202 + task_id
+            if (res.status === 202 && res.task_id) {
+                return pollTask(res.task_id, cb);
+            }
+    
+            return cb({ error: res.msg || '获取音频失败' });
         };
     
         xhr.onerror = function () { cb({ error: '网络异常' }); };
         xhr.send(payload);
-      }
+    }
     
-      doRequest();
+    function pollTask(taskId, cb) {
+        var tries = 0;
+        var maxTries = 90; // 最长约 90 * 2s = 180s
+        var timer = null;
+    
+        function done(result) {
+            if (timer) clearTimeout(timer);
+            cb(null, result);
+        }
+    
+        function fail(msg) {
+            if (timer) clearTimeout(timer);
+            cb({ error: msg || '获取音频超时' });
+        }
+    
+        function tick() {
+            tries++;
+            if (tries > maxTries) {
+                return fail('获取音频超时，请重试');
+            }
+    
+            var x = new XMLHttpRequest();
+            x.open('GET', STATUS_API + '?task_id=' + encodeURIComponent(taskId), true);
+    
+            x.onreadystatechange = function () {
+                if (x.readyState !== 4) return;
+    
+                if (x.status !== 200) {
+                    return fail('状态查询失败: ' + x.status);
+                }
+    
+                var ct = (x.getResponseHeader('Content-Type') || '').toLowerCase();
+                if (ct.indexOf('application/json') === -1) {
+                    return fail('状态查询被限制');
+                }
+    
+                var info;
+                try {
+                    info = JSON.parse(x.responseText);
+                } catch (e) {
+                    return fail('状态解析失败');
+                }
+    
+                // 你的状态接口返回结构：
+                // { status:200, task_id, task_status, result, error }
+                if (info.task_status === 'done') {
+                    if (info.result) {
+                        return done(info.result);
+                    }
+                    return fail('任务已完成但无结果');
+                }
+    
+                if (info.task_status === 'failed') {
+                    return fail(info.error || '音频获取失败');
+                }
+    
+                // pending / running
+                timer = setTimeout(tick, 1500);
+            };
+    
+            x.onerror = function () { fail('状态查询网络异常'); };
+            x.send();
+        }
+    
+        timer = setTimeout(tick, 1000); // 首次 1 秒后查
     }
   function loadChapter(chapterId, sign) {
     var token = ++loadToken;

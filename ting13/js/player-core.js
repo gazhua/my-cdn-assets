@@ -759,59 +759,77 @@
   }
 
     function requestChapter(chapterId, sign, cb) {
-        var data = {
-            novelid: st.novelId,
-            chapterid: chapterId,
-            salt: sign,
-            audioNode: st.node
-        };
-        var payload = 'encodedData=' + encodeURIComponent(
-            btoa(unescape(encodeURIComponent(JSON.stringify(data))))
-        );
+        var MAX_RETRY = 5;
+        var retryCount = 0;
     
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', API, true);
-        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        function doRequest() {
+            var data = {
+                novelid: st.novelId,
+                chapterid: chapterId,
+                salt: sign,
+                audioNode: st.node
+            };
+            var payload = 'encodedData=' + encodeURIComponent(
+                btoa(unescape(encodeURIComponent(JSON.stringify(data))))
+            );
     
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState !== 4) return;
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', API, true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     
-            if (xhr.status !== 200) {
-                return cb({ error: '请求失败: ' + xhr.status });
-            }
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
     
-            var ct = (xhr.getResponseHeader('Content-Type') || '').toLowerCase();
-            if (ct.indexOf('application/json') === -1) {
-                return cb({ error: '请求被限制，请稍后重试' });
-            }
+                if (xhr.status !== 200) {
+                    return cb({ error: '请求失败: ' + xhr.status });
+                }
     
-            var res;
-            try {
-                res = JSON.parse(xhr.responseText);
-            } catch (e) {
-                return cb({ error: '数据解析失败' });
-            }
+                var ct = (xhr.getResponseHeader('Content-Type') || '').toLowerCase();
     
-            // 兼容旧同步返回：如果直接带了 status=200 且 audioUrl，直接用
-            if (res.status === 200 && res.audioUrl) {
-                return cb(null, res);
-            }
+                if (ct.indexOf('application/json') === -1) {
+                    if (retryCount < MAX_RETRY) {
+                        retryCount++;
+                        setTimeout(doRequest, 500 * retryCount);
+                        return;
+                    }
+                    return cb({ error: '请求被限制，请稍后重试' });
+                }
     
-            // 如果返回 406 或登录提示，直接交给上层处理
-            if (res.status === 406 || res.status === 0) {
-                return cb(null, res);
-            }
+                var res;
+                try {
+                    res = JSON.parse(xhr.responseText);
+                } catch (e) {
+                    if (retryCount < MAX_RETRY) {
+                        retryCount++;
+                        setTimeout(doRequest, 500 * retryCount);
+                        return;
+                    }
+                    return cb({ error: '数据解析失败' });
+                }
     
-            // 异步任务：202 + task_id
-            if (res.status === 202 && res.task_id) {
-                return pollTask(res.task_id, cb);
-            }
+                if (res.status === 200 && res.audioUrl) {
+                    return cb(null, res);
+                }
     
-            return cb({ error: res.msg || '获取音频失败' });
-        };
+                if (res.status === 406 || res.status === 0) {
+                    return cb(null, res);
+                }
     
-        xhr.onerror = function () { cb({ error: '网络异常' }); };
-        xhr.send(payload);
+                if (res.status === 202 && res.task_id) {
+                    return pollTask(res.task_id, cb);
+                }
+    
+                return cb({ error: res.msg || '获取音频失败' });
+            };
+    
+            xhr.onerror = function () {
+                cb({ error: '网络异常' });
+            };
+    
+            xhr.send(payload);
+        }
+    
+        doRequest();
     }
     
     function pollTask(taskId, cb) {

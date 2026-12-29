@@ -794,7 +794,6 @@
                     }
                     return cb({ error: '请求被限制，请稍后重试' });
                 }
-    
                 var res;
                 try {
                     res = JSON.parse(xhr.responseText);
@@ -834,8 +833,10 @@
     
     function pollTask(taskId, cb) {
         var tries = 0;
-        var maxTries = 90; // 最长约 90 * 2s = 180s
+        var maxTries = 90; // 最长约 90 * 1.5s = 135s
         var timer = null;
+        var transientErrors = 0;
+        var MAX_TRANSIENT = 5; // 连续瞬时错误最多重试 5 次
     
         function done(result) {
             if (timer) clearTimeout(timer);
@@ -845,6 +846,17 @@
         function fail(msg) {
             if (timer) clearTimeout(timer);
             cb({ error: msg || '获取音频超时' });
+        }
+    
+        // 瞬时错误（403/网络/非JSON/解析失败）：不立即失败，重试
+        function retryTransient(msg) {
+            transientErrors++;
+            if (transientErrors > MAX_TRANSIENT) {
+                return fail(msg);
+            }
+            // 退避：1s, 1.5s, 2s, 2.5s, 3s
+            var delay = 1000 + (transientErrors - 1) * 500;
+            timer = setTimeout(tick, delay);
         }
     
         function tick() {
@@ -859,24 +871,27 @@
             x.onreadystatechange = function () {
                 if (x.readyState !== 4) return;
     
+                // HTTP 非 200：可能是 Cloudflare 403，重试
                 if (x.status !== 200) {
-                    return fail('状态查询失败: ' + x.status);
+                    return retryTransient('状态查询失败: ' + x.status);
                 }
     
                 var ct = (x.getResponseHeader('Content-Type') || '').toLowerCase();
                 if (ct.indexOf('application/json') === -1) {
-                    return fail('状态查询被限制');
+                    // Cloudflare 挑战页/错误页通常是 text/html
+                    return retryTransient('状态查询被限制');
                 }
     
                 var info;
                 try {
                     info = JSON.parse(x.responseText);
                 } catch (e) {
-                    return fail('状态解析失败');
+                    return retryTransient('状态解析失败');
                 }
     
-                // 你的状态接口返回结构：
-                // { status:200, task_id, task_status, result, error }
+                // 成功拿到 JSON，重置瞬时错误计数
+                transientErrors = 0;
+    
                 if (info.task_status === 'done') {
                     if (info.result) {
                         return done(info.result);
@@ -892,7 +907,10 @@
                 timer = setTimeout(tick, 1500);
             };
     
-            x.onerror = function () { fail('状态查询网络异常'); };
+            x.onerror = function () {
+                retryTransient('状态查询网络异常');
+            };
+    
             x.send();
         }
     
